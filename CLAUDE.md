@@ -158,6 +158,7 @@ export const myTool = defineTool({
 - `definePageTool` — for tools that act on a specific page; receives `request.page`
 - Tools that accept CLI arguments use factory form: `defineTool((args) => ({...}))`
 - Use `pageIdSchema` and `timeoutSchema` from `ToolDefinition.ts` for common parameters
+- **JSON Schema Restrictions**: Do not use `.nullable()` or `.object()` types in schemas; represent complex objects as short formatted strings (per `CONTRIBUTING.md`)
 
 ### Tool Categories
 
@@ -356,7 +357,7 @@ The server collects anonymous usage statistics sent to Google via Clearcut. User
   "mcpServers": {
     "chrome-devtools": {
       "command": "npx",
-      "args": ["chrome-devtools-mcp@latest"]
+      "args": ["-y", "chrome-devtools-mcp@latest"]
     }
   }
 }
@@ -385,6 +386,7 @@ For local development, point to the built binary instead:
 4. **Floating promises** — ESLint enforces `no-floating-promises`; always `await` async calls
 5. **Using `feat:` for incomplete features** — use `chore:` until the feature is release-ready per the checklist
 6. **Not running `npm run gen` after tool changes** — tool descriptions and docs will be out of sync
+7. **Using `.nullable()` or `.object()` in tool schemas** — these are restricted; represent complex objects as short formatted strings instead
 
 ---
 
